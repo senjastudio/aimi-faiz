@@ -74,13 +74,13 @@
     .z-petals      { z-index: 10; overflow: hidden; }
 
     /* Gunung */
-    .layer-gunung img {
+    .bg-01-gunung img {
       transform: scale(1.06);
       transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* 3. Latar Taman: kelihatan jelas di cover & melembut bila dibuka */
-    .layer-taman img {
+    .bg-03-taman img {
       object-position: bottom center;
       opacity: 0;
       transform: translateY(14%) scale(1.03);
@@ -94,7 +94,7 @@
     }
 
     /* Masjid: blend lembut supaya taman & gunung tidak tertutup putih */
-    .layer-masjid img {
+    .bg-02-masjid-air img {
       object-position: bottom center;
       mix-blend-mode: multiply;
       opacity: 0.92;
@@ -103,7 +103,7 @@
     }
 
     /* Gerbang */
-    .layer-arch img {
+    .arch-01-gerbang img {
       object-fit: fill;
       transform: scale(1.02);
       transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
