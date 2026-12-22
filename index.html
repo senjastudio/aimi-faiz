@@ -62,13 +62,16 @@
     }
 
     /* Z-Index susunan lapisan */
-    .z-gunung { z-index: 1; }
-    .z-masjid { z-index: 2; }
-    .z-taman  { z-index: 3; }
-    .z-arch   { z-index: 4; }
-    .z-sakura { z-index: 5; }
-    .z-bunga  { z-index: 6; }
-    .z-petals { z-index: 7; overflow: hidden; }
+    .z-gunung      { z-index: 1; }
+    .z-masjid      { z-index: 2; }
+    .z-taman       { z-index: 3; }
+    .z-arch        { z-index: 4; }
+    .z-sakura      { z-index: 5; }
+    .z-bunga-sisi  { z-index: 6; }
+    .z-bunga-ungu  { z-index: 7; }
+    .z-bunga-putih { z-index: 8; }
+    .z-bunga-merah { z-index: 9; }
+    .z-petals      { z-index: 10; overflow: hidden; }
 
     /* Animasi latar */
     .layer-gunung img {
@@ -82,7 +85,7 @@
       transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s ease;
     }
 
-    /* bg-03-taman: muncul dari bawah (refer video) */
+    /* bg-03-taman: muncul naik dari bawah seperti video */
     .layer-taman img {
       object-position: bottom center;
       opacity: 0;
@@ -92,14 +95,8 @@
     }
 
     @keyframes tamanReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(28%) scale(1.04);
-      }
-      100% {
-        opacity: 0.92;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(28%) scale(1.04); }
+      100% { opacity: 0.92; transform: translateY(0) scale(1); }
     }
 
     .layer-arch img {
@@ -108,6 +105,7 @@
       transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
     }
 
+    /* Sakura & bunga sisi */
     .sakura-atas {
       transform-origin: top center;
       animation: swayTop 6s ease-in-out infinite alternate;
@@ -133,6 +131,49 @@
       animation: swayRight 6.2s ease-in-out infinite alternate;
     }
 
+    /* Bunga bahagian bawah: urutan kemunculan ikut video */
+    .bunga-ungu img {
+      object-position: bottom center;
+      opacity: 0;
+      transform: translateY(22%) scale(0.98);
+      animation: flowerUpUngu 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    }
+
+    .bunga-putih img {
+      object-position: bottom center;
+      opacity: 0;
+      transform: translateY(16%) scale(0.99);
+      animation: flowerUpPutih 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+    }
+
+    .bunga-merah img {
+      object-position: bottom center;
+      transform-origin: bottom center;
+      opacity: 0;
+      transform: translateY(18%) scale(1.02);
+      animation: flowerUpMerah 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards, swayBottom 6.8s ease-in-out infinite alternate 2.3s;
+    }
+
+    @keyframes flowerUpUngu {
+      0% { opacity: 0; transform: translateY(22%) scale(0.98); }
+      100% { opacity: 0.92; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes flowerUpPutih {
+      0% { opacity: 0; transform: translateY(16%) scale(0.99); }
+      100% { opacity: 0.96; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes flowerUpMerah {
+      0% { opacity: 0; transform: translateY(18%) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes swayBottom {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-4px) scale(1.015); }
+    }
+
     @keyframes swayTop {
       from { transform: translateY(0) scale(1); }
       to   { transform: translateY(6px) scale(1.02); }
@@ -148,6 +189,7 @@
       to   { transform: rotate(-1.2deg) translateX(-3px); }
     }
 
+    /* Bila undangan dibuka */
     .phone-stage.opened .layer-gunung img {
       transform: scale(1);
     }
@@ -157,12 +199,30 @@
     }
 
     .phone-stage.opened .layer-taman img {
-      opacity: 0.72;
+      opacity: 0.68;
       transform: translateY(6%) scale(1.02);
     }
 
     .phone-stage.opened .layer-arch img {
       transform: scale(1);
+    }
+
+    .phone-stage.opened .bunga-ungu img {
+      opacity: 0.85;
+      transform: translateY(3%) scale(1.01);
+      transition: transform 1.4s ease, opacity 1.4s ease;
+    }
+
+    .phone-stage.opened .bunga-putih img {
+      opacity: 0.95;
+      transform: translateY(1%) scale(1.01);
+      transition: transform 1.4s ease 0.15s, opacity 1.4s ease 0.15s;
+    }
+
+    .phone-stage.opened .bunga-merah img {
+      opacity: 1;
+      transform: translateY(0) scale(1.02);
+      transition: transform 1.4s ease 0.25s, opacity 1.4s ease 0.25s;
     }
 
     /* ================= COVER DEPAN ================= */
@@ -386,16 +446,10 @@
     }
 
     @keyframes fall {
-      0% {
-        transform: translateY(-20px) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
       10% { opacity: 0.85; }
       90% { opacity: 0.75; }
-      100% {
-        transform: translateY(105dvh) translateX(var(--drift, 40px)) rotate(360deg);
-        opacity: 0;
-      }
+      100% { transform: translateY(105dvh) translateX(var(--drift, 40px)) rotate(360deg); opacity: 0; }
     }
 
     .music-btn {
@@ -479,7 +533,7 @@
       <img src="bg-02-masjid-air.PNG" alt="Masjid dan Air Terjun" />
     </div>
 
-    <!-- 3. Latar Taman (muncul naik dari bawah seperti video) -->
+    <!-- 3. Latar Taman -->
     <div class="layer z-taman layer-taman">
       <img src="bg-03-taman.PNG" alt="Taman" />
     </div>
@@ -501,14 +555,25 @@
     </div>
 
     <!-- 6. Bunga Sisi Kiri & Kanan -->
-    <div class="layer z-bunga bunga-kiri">
+    <div class="layer z-bunga-sisi bunga-kiri">
       <img src="fl-04-sisi-kiri.PNG" alt="Bunga Kiri" />
     </div>
-    <div class="layer z-bunga bunga-kanan">
+    <div class="layer z-bunga-sisi bunga-kanan">
       <img src="fl-05-sisi-kanan.PNG" alt="Bunga Kanan" />
     </div>
 
-    <!-- 7. Animasi Kelopak Bunga Jatuh -->
+    <!-- 7. Bunga Bawah (ungu -> putih -> merah ikut video) -->
+    <div class="layer z-bunga-ungu bunga-ungu">
+      <img src="fl-06-bawah-ungu.PNG" alt="Bunga Bawah Ungu" />
+    </div>
+    <div class="layer z-bunga-putih bunga-putih">
+      <img src="fl-07-bawah-putih.PNG" alt="Bunga Bawah Putih" />
+    </div>
+    <div class="layer z-bunga-merah bunga-merah">
+      <img src="fl-08-bawah-merah.PNG" alt="Bunga Bawah Merah" />
+    </div>
+
+    <!-- 8. Animasi Kelopak Bunga Jatuh -->
     <div class="layer z-petals" id="petals-container"></div>
 
     <!-- ================= COVER DEPAN ================= -->
@@ -564,7 +629,6 @@
     const bgMusic = document.getElementById('bgMusic');
     const petalsContainer = document.getElementById('petals-container');
 
-    // Sumber musik dari Drive (ID: 1DyuDInIXVtTvg0llygvYgktuSZwPgfGS) + fallback lokal
     const DRIVE_FILE_ID = '1DyuDInIXVtTvg0llygvYgktuSZwPgfGS';
     const audioSources = [
       `https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}`,
@@ -632,21 +696,18 @@
       musicBtn.classList.remove('playing');
     }
 
-    // Sokong nama tetamu melalui URL, contoh: ?to=Ahmad+Danial
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get('to');
     if (guestParam) {
       document.getElementById('guestName').textContent = guestParam;
     }
 
-    // Fungsi buka undangan + putar musik
     btnOpen.addEventListener('click', () => {
       cover.classList.add('hide');
       stage.classList.add('opened');
       playMusic();
     });
 
-    // Toggle play/pause musik
     musicBtn.addEventListener('click', () => {
       if (isPlaying) {
         pauseMusic();
@@ -655,7 +716,6 @@
       }
     });
 
-    // Jana kelopak bunga jatuh secara rawak
     function createPetals(count = 16) {
       for (let i = 0; i < count; i++) {
         const petal = document.createElement('span');
