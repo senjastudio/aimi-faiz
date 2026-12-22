@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Aimi &amp; Faiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f7f3ee;
+      --bg-brown: #4a2a16;
+      --bg-brown-dark: #351c0d;
+      --gold: #c9a46b;
+      --ink-brown: #4a2a16;
+      --ink-light: #fbf6ef;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #1b1410;
+      color: var(--ink-brown);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.locked { overflow: hidden; }
+
+    /* Bingkai mudah alih 9:16 */
+    .phone-stage {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: var(--bg-cream);
+      overflow: clip;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ================= HERO / COVER ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 720px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #efe7dc 0%, #d8c7b5 55%, #b99e84 100%);
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .layer img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 1. layer-scene */
+    .layer-scene { z-index: 1; }
+    .bg-01-gunung {
+      z-index: 1;
+      transform: scale(calc(1.06 - var(--p, 0) * 0.06)) translateY(calc(var(--p, 0) * 20px));
+    }
+    .bg-02-masjid-air {
+      z-index: 2;
+      transform: scale(calc(1.04 - var(--p, 0) * 0.04)) translateY(calc(var(--p, 0) * 34px));
+    }
+
+    /* 2. layer-arch */
+    .layer-arch {
+      z-index: 2;
+      transform: scale(calc(1.02 + var(--p, 0) * 0.05));
+    }
+    .arch-01-gerbang { z-index: 1; }
+
+    /* 3. layer-floral-bunga-tepi */
+    .layer-floral-bunga-tepi { z-index: 3; }
+    .fl-04-sisi-kiri {
+      z-index: 1;
+      transform: translateX(calc(var(--p, 0) * -28px)) translateY(calc(var(--p, 0) * -18px));
+    }
+    .fl-05-sisi-kanan {
+      z-index: 2;
+      transform: translateX(calc(var(--p, 0) * 28px)) translateY(calc(var(--p, 0) * -18px));
+    }
+
+    /* 4. layer-floral-bunga-atas */
+    .layer-floral-bunga-atas { z-index: 4; }
+    .fl-01-sakura-atas {
+      z-index: 1;
+      transform: translateY(calc(var(--p, 0) * -26px));
+    }
+    .fl-02-sakura-kiri {
+      z-index: 2;
+      transform: translateX(calc(var(--p, 0) * -20px)) translateY(calc(var(--p, 0) * -14px));
+    }
+    .fl-03-sakura-kanan {
+      z-index: 3;
+      transform: translateX(calc(var(--p, 0) * 20px)) translateY(calc(var(--p, 0) * -14px));
+    }
+
+    /* 5. layer-floral-bunga-bawah */
+    .layer-floral-bunga-bawah { z-index: 5; }
+    .fl-08-bawah-merah {
+      z-index: 1;
+      transform: translateY(calc(var(--p, 0) * 22px));
+    }
+    .fl-06-bawah-ungu {
+      z-index: 2;
+      transform: translateY(calc(var(--p, 0) * 14px));
+    }
+    .fl-07-bawah-putih {
+      z-index: 3;
+      transform: translateY(calc(var(--p, 0) * 8px));
+    }
+
+    /* 6. layer-particles */
+    .layer-particles { z-index: 6; }
+    .particle-img {
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+    .p-birds {
+      animation: fadeDrift 1.4s var(--ease-out) 0.2s forwards, floatSlow 7s ease-in-out 1.6s infinite alternate;
+    }
+    .p-petals {
+      animation: fadeDrift 1.4s var(--ease-out) 0.55s forwards, fallPetal 9s linear 1.9s infinite;
+    }
+    .p-butterflies {
+      animation: fadeDrift 1.4s var(--ease-out) 0.9s forwards, flutter 5s ease-in-out 2.2s infinite alternate;
+    }
+
+    /* 7. hero-content */
+    .hero-content {
+      position: relative;
+      z-index: 7;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 64px 24px 34px;
+      text-align: center;
+    }
+
+    .title-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      transform: translateY(calc(var(--p, 0) * -22px));
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .the-wedding-of-wrap { width: 210px; transition-delay: 0.15s; }
+    .the-wedding-of-wrap img { width: 100%; height: auto; object-fit: contain; position: static; }
+
+    .monogram-fa-wrap { width: 132px; transition-delay: 0.45s; }
+    .monogram-fa-wrap img { width: 100%; height: auto; object-fit: contain; position: static; }
+
+    .aimi-faiz-wrap { width: 270px; transition-delay: 0.75s; }
+    .aimi-faiz-wrap img { width: 100%; height: auto; object-fit: contain; position: static; }
+
+    /* Footer: Guest + Butang Interaktif (08) + Swipe Up (09) */
+    .hero-footer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      z-index: 8;
+    }
+
+    .guest-box {
+      color: var(--ink-brown);
+      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .guest-box strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .btn-open {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 248px;
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 25%, #6a3d1f, var(--bg-brown) 65%, var(--bg-brown-dark));
+      color: var(--ink-light);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(53, 28, 13, 0.35), inset 0 1px 1px rgba(255, 232, 190, 0.35);
+      transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), filter 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-open:hover { filter: brightness(1.06); }
+    .btn-open:active,
+    .btn-open.is-pushed {
+      transform: scale(0.94) translateY(2px);
+      box-shadow: 0 3px 10px rgba(53, 28, 13, 0.45);
+    }
+
+    .btn-open .btn-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .btn-open.has-img {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .btn-open.has-img .btn-img { opacity: 1; }
+    .btn-open.has-img span { opacity: 0; }
+
+    .swipe-up {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-brown);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      animation: swipeBounce 1.8s ease-in-out infinite;
+      cursor: pointer;
+    }
+    .swipe-up img { width: 92px; height: auto; display: none; position: static; }
+    .swipe-up.has-img svg,
+    .swipe-up.has-img span { display: none; }
+    .swipe-up.has-img img { display: block; }
+
+    /* ================= SEKSYEN KANDUNGAN ================= */
+    .section {
+      position: relative;
+      padding: 64px 26px;
+      text-align: center;
+    }
+
+    .section-quote {
+      background: linear-gradient(180deg, #5d3820 0%, #462815 100%);
+      color: var(--ink-light);
+    }
+
+    .quote-ornament {
+      width: 72px;
+      height: 54px;
+      margin: 0 auto 20px;
+      opacity: 0.9;
+    }
+
+    .quote-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19px;
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    .quote-ref {
+      margin-top: 14px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .section-salam {
+      background: var(--bg-cream);
+      color: var(--ink-brown);
+      border-top: 6px solid var(--gold);
+    }
+
+    .bismillah {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .salam-copy {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #5b3a24;
+    }
+
+    /* ================= BUTANG MUZIK TERAPUNG ================= */
+    .music-disc {
+      position: fixed;
+      right: max(16px, calc(50vw - 198px));
+      bottom: 22px;
+      z-index: 40;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, #2a180e 0%, #2a180e 32%, #6d4325 34%, #351c0d 100%);
+      color: var(--ink-light);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      animation: spinDisc 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .music-disc.is-playing { animation-play-state: running; }
+
+    /* ================= KEYFRAMES ================= */
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(10px, -8px); }
+    }
+    @keyframes fallPetal {
+      0%   { transform: translate(0, -10px) rotate(0deg); }
+      50%  { transform: translate(12px, 18px) rotate(8deg); }
+      100% { transform: translate(-6px, 34px) rotate(-4deg); }
+    }
+    @keyframes flutter {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-8px, -10px) scale(1.03); }
+    }
+    @keyframes swipeBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
+      50%      { transform: translateY(-7px); opacity: 1; }
+    }
+    @keyframes spinDisc {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="locked">
+  <main class="phone-stage" id="stage">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <!-- layer-scene -->
+      <div class="layer layer-scene">
+        <img class="bg-01-gunung" src="bg-01-gunung.png" alt="" onerror="this.remove()" />
+        <img class="bg-02-masjid-air" src="bg-02-masjid-air.png" alt="" onerror="this.remove()" />
+      </div>
+
+      <!-- layer-arch -->
+      <div class="layer layer-arch">
+        <img class="arch-01-gerbang" src="arch-01-gerbang.png" alt="" onerror="this.remove()" />
+      </div>
+
+      <!-- layer-floral-bunga-tepi -->
+      <div class="layer layer-floral-bunga-tepi">
+        <img class="fl-04-sisi-kiri" src="fl-04-sisi-kiri.png" alt="" onerror="this.remove()" />
+        <img class="fl-05-sisi-kanan" src="fl-05-sisi-kanan.png" alt="" onerror="this.remove()" />
+      </div>
+
+      <!-- layer-floral-bunga-atas -->
+      <div class="layer layer-floral-bunga-atas">
+        <img class="fl-01-sakura-atas" src="fl-01-sakura-atas.png" alt="" onerror="this.remove()" />
+        <img class="fl-02-sakura-kiri" src="fl-02-sakura-kiri.png" alt="" onerror="this.remove()" />
+        <img class="fl-03-sakura-kanan" src="fl-03-sakura-kanan.png" alt="" onerror="this.remove()" />
+      </div>
+
+      <!-- layer-floral-bunga-bawah -->
+      <div class="layer layer-floral-bunga-bawah">
+        <img class="fl-08-bawah-merah" src="fl-08-bawah-merah.png" alt="" onerror="this.remove()" />
+        <img class="fl-06-bawah-ungu" src="fl-06-bawah-ungu.png" alt="" onerror="this.remove()" />
+        <img class="fl-07-bawah-putih" src="fl-07-bawah-putih.png" alt="" onerror="this.remove()" />
+      </div>
+
+      <!-- layer-particles -->
+      <div class="layer layer-particles">
+        <img class="particle-img p-birds" src="01_birds.png" alt="" onerror="this.remove()" />
+        <img class="particle-img p-petals" src="02_petals.png" alt="" onerror="this.remove()" />
+        <img class="particle-img p-butterflies" src="03_butterflies.png" alt="" onerror="this.remove()" />
+      </div>
+
+      <!-- hero-content -->
+      <div class="hero-content">
+        <div class="title-stack">
+          <div class="reveal the-wedding-of-wrap" data-reveal>
+            <img src="the-wedding-of.png" alt="The Wedding of" onerror="this.replaceWith(fallbackText('The Wedding of','intro'))" />
+          </div>
+
+          <div class="reveal monogram-fa-wrap" data-reveal>
+            <img src="monogram-fa.png" alt="FA" onerror="this.replaceWith(fallbackText('FA','monogram'))" />
+          </div>
+
+          <div class="reveal aimi-faiz-wrap" data-reveal>
+            <img src="aimi-faiz.png" alt="Aimi & Faiz" onerror="this.replaceWith(fallbackText('Aimi & Faiz','names'))" />
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="guest-box">
+            Kepada Yth.
+            <strong>Simanten</strong>
+            <span>( Tes )</span>
+          </div>
+
+          <button type="button" class="btn-open" id="btnOpenUndangan" aria-label="Buka Undangan">
+            <img class="btn-img" src="08_btn_buka_undangan.png" alt="Buka Undangan" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" />
+            <span>BUKA UNDANGAN</span>
+          </button>
+
+          <div class="swipe-up" id="swipeUpBtn">
+            <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 11 10 4 17 11"></polyline>
+            </svg>
+            <img src="09_swipe_up.png" alt="Swipe Up" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" />
+            <span>SWIPE UP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSYEN AYAT -->
+    <section class="section section-quote" id="invitationContent">
+      <div class="quote-ornament" aria-hidden="true">
+        <svg viewBox="0 0 80 60" fill="none" stroke="#e5c89b" stroke-width="1.4">
+          <path d="M40 52 C24 38, 18 22, 40 8 C62 22, 56 38, 40 52 Z" />
+          <path d="M12 42 Q26 42 40 52 Q54 42 68 42" />
+        </svg>
+      </div>
+      <p class="quote-text">
+        “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu berpas-pasangan dari jenismu sendiri, supaya kamu merasa tenang dan tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir.”
+      </p>
+      <p class="quote-ref">(QS. Ar-Rum: 21)</p>
+    </section>
+
+    <!-- SEKSYEN SALAM -->
+    <section class="section section-salam">
+      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      <p class="salam-copy">
+        Assalamu’alaikum Warahmatullahi Wabarakatuh.<br />
+        Dengan memohon rahmat dan redha Allah SWT, kami memohon doa restu Encik/Puan/Cik/Saudara/i dalam rangka melangsungkan pernikahan putera-puteri kami:
+      </p>
+    </section>
+  </main>
+
+  <button type="button" class="music-disc" id="musicToggle" aria-label="Main atau jeda muzik">♪</button>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="wedding-song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const hero = document.getElementById("hero");
+    const btnOpen = document.getElementById("btnOpenUndangan");
+    const swipeUpBtn = document.getElementById("swipeUpBtn");
+    const targetSection = document.getElementById("invitationContent");
+    const musicToggle = document.getElementById("musicToggle");
+    const bgMusic = document.getElementById("bgMusic");
+
+    function fallbackText(text, kind) {
+      const el = document.createElement("div");
+      el.textContent = text;
+      if (kind === "monogram") {
+        el.style.cssText = "font-family:'Cormorant Garamond',serif;font-size:64px;letter-spacing:0.08em;color:#4a2a16;";
+      } else if (kind === "intro") {
+        el.style.cssText = "font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:0.06em;color:#4a2a16;";
+      } else {
+        el.style.cssText = "font-family:'Great Vibes',cursive;font-size:52px;line-height:1.05;color:#4a2a16;";
+      }
+      return el;
+    }
+
+    // Reveal berperingkat hero-content
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-reveal]").forEach((el, idx) => {
+        setTimeout(() => el.classList.add("is-visible"), 180 + idx * 320);
+      });
+    });
+
+    // Parallax ikut scroll
+    function updateParallax() {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1);
+      hero.style.setProperty("--p", progress.toFixed(4));
+    }
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    updateParallax();
+
+    // Kawalan muzik
+    async function setMusic(play) {
+      if (play) {
+        musicToggle.classList.add("is-playing");
+        try { await bgMusic.play(); } catch (_) {}
+      } else {
+        musicToggle.classList.remove("is-playing");
+        bgMusic.pause();
+      }
+    }
+
+    musicToggle.addEventListener("click", () => {
+      setMusic(!musicToggle.classList.contains("is-playing"));
+    });
+
+    // Interaksi push BUKA UNDANGAN
+    function openInvitation() {
+      btnOpen.classList.add("is-pushed");
+      document.body.classList.remove("locked");
+      setMusic(true);
+
+      setTimeout(() => {
+        btnOpen.classList.remove("is-pushed");
+        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 160);
+    }
+
+    btnOpen.addEventListener("click", openInvitation);
+    swipeUpBtn.addEventListener("click", openInvitation);
+  </script>
+</body>
+</html>
