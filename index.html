@@ -82,7 +82,7 @@
       transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s ease;
     }
 
-    /* bg-03-taman: muncul dari bawah (refer video 0:20-0:21) */
+    /* bg-03-taman: muncul dari bawah (refer video) */
     .layer-taman img {
       object-position: bottom center;
       opacity: 0;
@@ -148,7 +148,6 @@
       to   { transform: rotate(-1.2deg) translateX(-3px); }
     }
 
-    /* Bila undangan dibuka */
     .phone-stage.opened .layer-gunung img {
       transform: scale(1);
     }
@@ -421,6 +420,30 @@
       animation: spin 4s linear infinite;
     }
 
+    .music-toast {
+      position: absolute;
+      right: 64px;
+      bottom: 76px;
+      z-index: 30;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(30, 22, 18, 0.82);
+      color: #fffaf4;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.4px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .music-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @keyframes spin {
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
@@ -523,9 +546,12 @@
       </div>
     </section>
 
+    <div class="music-toast" id="musicToast"></div>
     <button type="button" class="music-btn" id="musicBtn" aria-label="Toggle Music">
       <span class="disc-icon">♪</span>
     </button>
+
+    <audio id="bgMusic" preload="metadata" loop crossorigin="anonymous"></audio>
 
   </main>
 
@@ -534,24 +560,102 @@
     const cover = document.getElementById('cover');
     const btnOpen = document.getElementById('btnOpen');
     const musicBtn = document.getElementById('musicBtn');
+    const musicToast = document.getElementById('musicToast');
+    const bgMusic = document.getElementById('bgMusic');
     const petalsContainer = document.getElementById('petals-container');
 
+    // Sumber musik dari Drive (ID: 1DyuDInIXVtTvg0llygvYgktuSZwPgfGS) + fallback lokal
+    const DRIVE_FILE_ID = '1DyuDInIXVtTvg0llygvYgktuSZwPgfGS';
+    const audioSources = [
+      `https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}`,
+      'music.mp3'
+    ];
+    let currentSourceIndex = 0;
+    let isPlaying = false;
+    let toastTimer = null;
+
+    function showMusicToast(msg) {
+      musicToast.textContent = msg;
+      musicToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => musicToast.classList.remove('show'), 2600);
+    }
+
+    function setAudioSource(index) {
+      if (index >= audioSources.length) return false;
+      currentSourceIndex = index;
+      bgMusic.src = audioSources[index];
+      bgMusic.load();
+      return true;
+    }
+
+    setAudioSource(0);
+
+    bgMusic.addEventListener('error', () => {
+      if (currentSourceIndex + 1 < audioSources.length) {
+        const wasPlaying = isPlaying;
+        setAudioSource(currentSourceIndex + 1);
+        if (wasPlaying) {
+          bgMusic.play().catch(() => {});
+        }
+      } else {
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        showMusicToast('Audio Drive diblokir; simpan music.mp3 di folder');
+      }
+    });
+
+    async function playMusic() {
+      try {
+        await bgMusic.play();
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+      } catch (err) {
+        if (currentSourceIndex + 1 < audioSources.length) {
+          setAudioSource(currentSourceIndex + 1);
+          try {
+            await bgMusic.play();
+            isPlaying = true;
+            musicBtn.classList.add('playing');
+            return;
+          } catch (_) {}
+        }
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        showMusicToast('Klik ikon ♪ atau cek izin file Drive');
+      }
+    }
+
+    function pauseMusic() {
+      bgMusic.pause();
+      isPlaying = false;
+      musicBtn.classList.remove('playing');
+    }
+
+    // Sokong nama tetamu melalui URL, contoh: ?to=Ahmad+Danial
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get('to');
     if (guestParam) {
       document.getElementById('guestName').textContent = guestParam;
     }
 
+    // Fungsi buka undangan + putar musik
     btnOpen.addEventListener('click', () => {
       cover.classList.add('hide');
       stage.classList.add('opened');
-      musicBtn.classList.add('playing');
+      playMusic();
     });
 
+    // Toggle play/pause musik
     musicBtn.addEventListener('click', () => {
-      musicBtn.classList.toggle('playing');
+      if (isPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
     });
 
+    // Jana kelopak bunga jatuh secara rawak
     function createPetals(count = 16) {
       for (let i = 0; i < count; i++) {
         const petal = document.createElement('span');
