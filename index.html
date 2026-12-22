@@ -13,9 +13,6 @@
   <style>
     :root {
       --brown-dark: #5c3a21;
-      --brown-btn: #7a4f30;
-      --brown-btn-hover: #633e24;
-      --gold-soft: #d9b89c;
       --cream-bg: #f6efe6;
     }
 
@@ -37,7 +34,6 @@
       align-items: center;
     }
 
-    /* Frame mudah alih (9:16 di desktop, penuh skrin di telefon) */
     .phone-stage {
       position: relative;
       width: 100vw;
@@ -48,7 +44,6 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
     }
 
-    /* Lapisan latar & hiasan yang dikongsi antara Cover & Slide 1 */
     .layer {
       position: absolute;
       inset: 0;
@@ -67,24 +62,44 @@
     }
 
     /* Z-Index susunan lapisan */
-    .z-gunung   { z-index: 1; }
-    .z-masjid   { z-index: 2; }
-    .z-arch     { z-index: 3; }
-    .z-sakura   { z-index: 4; }
-    .z-bunga    { z-index: 5; }
-    .z-petals   { z-index: 6; overflow: hidden; }
+    .z-gunung { z-index: 1; }
+    .z-masjid { z-index: 2; }
+    .z-taman  { z-index: 3; }
+    .z-arch   { z-index: 4; }
+    .z-sakura { z-index: 5; }
+    .z-bunga  { z-index: 6; }
+    .z-petals { z-index: 7; overflow: hidden; }
 
-    /* Animasi lembut untuk latar & bunga */
+    /* Animasi latar */
     .layer-gunung img {
       transform: scale(1.06);
       transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .layer-masjid img {
-      object-fit: cover;
       object-position: bottom center;
       transform: translateY(10px) scale(1.04);
       transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s ease;
+    }
+
+    /* bg-03-taman: muncul dari bawah (refer video 0:20-0:21) */
+    .layer-taman img {
+      object-position: bottom center;
+      opacity: 0;
+      transform: translateY(28%) scale(1.04);
+      animation: tamanReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
+    }
+
+    @keyframes tamanReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(28%) scale(1.04);
+      }
+      100% {
+        opacity: 0.92;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .layer-arch img {
@@ -133,13 +148,18 @@
       to   { transform: rotate(-1.2deg) translateX(-3px); }
     }
 
-    /* Bila undangan dibuka: efek zoom sinematik seperti video */
+    /* Bila undangan dibuka */
     .phone-stage.opened .layer-gunung img {
       transform: scale(1);
     }
 
     .phone-stage.opened .layer-masjid img {
       transform: translateY(0) scale(1);
+    }
+
+    .phone-stage.opened .layer-taman img {
+      opacity: 0.72;
+      transform: translateY(6%) scale(1.02);
     }
 
     .phone-stage.opened .layer-arch img {
@@ -167,7 +187,6 @@
       pointer-events: none;
     }
 
-    /* Kabus putih lembut di tengah supaya teks cover jelas dibaca */
     .cover-glow {
       position: absolute;
       width: 300px;
@@ -322,7 +341,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Penunjuk Swipe Up di bahagian bawah Slide 1 */
     .swipe-indicator {
       position: absolute;
       bottom: 26px;
@@ -381,7 +399,6 @@
       }
     }
 
-    /* ================= BUTANG MUZIK (POJOK KANAN BAWAH) ================= */
     .music-btn {
       position: absolute;
       right: 18px;
@@ -439,12 +456,17 @@
       <img src="bg-02-masjid-air.PNG" alt="Masjid dan Air Terjun" />
     </div>
 
-    <!-- 3. Gerbang / Arch -->
+    <!-- 3. Latar Taman (muncul naik dari bawah seperti video) -->
+    <div class="layer z-taman layer-taman">
+      <img src="bg-03-taman.PNG" alt="Taman" />
+    </div>
+
+    <!-- 4. Gerbang / Arch -->
     <div class="layer z-arch layer-arch">
       <img src="arch-01-gerbang.PNG" alt="Gerbang" />
     </div>
 
-    <!-- 4. Lapisan Sakura -->
+    <!-- 5. Lapisan Sakura -->
     <div class="layer z-sakura sakura-atas">
       <img src="fl-01-sakura-atas.PNG" alt="Sakura Atas" />
     </div>
@@ -455,7 +477,7 @@
       <img src="fl-03-sakura-kanan.PNG" alt="Sakura Kanan" />
     </div>
 
-    <!-- 5. Bunga Sisi Kiri & Kanan -->
+    <!-- 6. Bunga Sisi Kiri & Kanan -->
     <div class="layer z-bunga bunga-kiri">
       <img src="fl-04-sisi-kiri.PNG" alt="Bunga Kiri" />
     </div>
@@ -463,7 +485,7 @@
       <img src="fl-05-sisi-kanan.PNG" alt="Bunga Kanan" />
     </div>
 
-    <!-- 6. Animasi Kelopak Bunga Jatuh -->
+    <!-- 7. Animasi Kelopak Bunga Jatuh -->
     <div class="layer z-petals" id="petals-container"></div>
 
     <!-- ================= COVER DEPAN ================= -->
@@ -501,7 +523,6 @@
       </div>
     </section>
 
-    <!-- Butang Muzik (Hiasan / Aktif jika tambah fail mp3) -->
     <button type="button" class="music-btn" id="musicBtn" aria-label="Toggle Music">
       <span class="disc-icon">♪</span>
     </button>
@@ -515,27 +536,23 @@
     const musicBtn = document.getElementById('musicBtn');
     const petalsContainer = document.getElementById('petals-container');
 
-    // Sokong nama tetamu melalui URL, contoh: ?to=Ahmad+Danial
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get('to');
     if (guestParam) {
       document.getElementById('guestName').textContent = guestParam;
     }
 
-    // Fungsi buka undangan
     btnOpen.addEventListener('click', () => {
       cover.classList.add('hide');
       stage.classList.add('opened');
       musicBtn.classList.add('playing');
     });
 
-    // Toggle ikon muzik berputar
     musicBtn.addEventListener('click', () => {
       musicBtn.classList.toggle('playing');
     });
 
-    // Jana kelopak bunga jatuh secara rawak
-    function createPetals(count = 14) {
+    function createPetals(count = 16) {
       for (let i = 0; i < count; i++) {
         const petal = document.createElement('span');
         petal.className = 'petal';
