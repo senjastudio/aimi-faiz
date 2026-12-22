@@ -4,662 +4,553 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>The Wedding of Aimi &amp; Faiz</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-cream: #f7f3ee;
-      --bg-brown: #4a2a16;
-      --bg-brown-dark: #351c0d;
-      --gold: #c9a46b;
-      --ink-brown: #4a2a16;
-      --ink-light: #fbf6ef;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --brown-dark: #5c3a21;
+      --brown-btn: #7a4f30;
+      --brown-btn-hover: #633e24;
+      --gold-soft: #d9b89c;
+      --cream-bg: #f6efe6;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    body {
-      background: #1b1410;
-      color: var(--ink-brown);
-      font-family: "Plus Jakarta Sans", sans-serif;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1f1712;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
-      overflow-x: hidden;
+      align-items: center;
     }
 
-    body.locked { overflow: hidden; }
-
+    /* Frame mudah alih (9:16 di desktop, penuh skrin di telefon) */
     .phone-stage {
       position: relative;
-      width: 100%;
-      max-width: 430px;
-      min-height: 100dvh;
-      background: var(--bg-cream);
-      overflow: clip;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-    }
-
-    /* ================= HERO / COVER ================= */
-    .hero {
-      position: relative;
-      width: 100%;
+      width: 100vw;
       height: 100dvh;
-      min-height: 720px;
+      max-width: 440px;
+      background: var(--cream-bg);
       overflow: hidden;
-      background: linear-gradient(180deg, #efe7dc 0%, #d8c7b5 55%, #b99e84 100%);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
     }
 
+    /* Lapisan latar & hiasan yang dikongsi antara Cover & Slide 1 */
     .layer {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      will-change: transform, opacity;
+      user-select: none;
     }
 
-    /* Setiap lapisan guna wrapper animasi supaya parallax tidak ganggu sway */
-    .layer-item {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1.15s var(--ease-out), transform 1.25s var(--ease-out);
-      will-change: transform, opacity;
-    }
-
-    .layer-item.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    .layer-item img {
-      position: absolute;
-      inset: 0;
+    .layer img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
-      will-change: transform;
     }
 
-    /* Keadaan awal sebelum muncul */
-    .from-zoom   { transform: scale(1.06); }
-    .from-up     { transform: translateY(-28px); }
-    .from-down   { transform: translateY(30px); }
-    .from-left   { transform: translateX(-34px); }
-    .from-right  { transform: translateX(34px); }
-    .from-soft   { transform: translateY(14px) scale(0.97); }
+    /* Z-Index susunan lapisan */
+    .z-gunung   { z-index: 1; }
+    .z-masjid   { z-index: 2; }
+    .z-arch     { z-index: 3; }
+    .z-sakura   { z-index: 4; }
+    .z-bunga    { z-index: 5; }
+    .z-petals   { z-index: 6; overflow: hidden; }
 
-    /* ================= URUTAN Z-INDEX ================= */
-    .layer-scene              { z-index: 1; }
-    .layer-arch               { z-index: 2; }
-    .layer-floral-bunga-tepi  { z-index: 3; }
-    .layer-floral-bunga-atas  { z-index: 4; }
-    .layer-floral-bunga-bawah { z-index: 5; }
-    .layer-particles          { z-index: 6; }
-
-    /* Parallax lembut bila scroll */
-    .layer-scene {
-      transform: translateY(calc(var(--p, 0) * 28px)) scale(calc(1.04 - var(--p, 0) * 0.04));
-    }
-    .layer-arch {
-      transform: scale(calc(1 + var(--p, 0) * 0.04));
-    }
-    .layer-floral-bunga-tepi {
-      transform: translateY(calc(var(--p, 0) * -20px));
-    }
-    .layer-floral-bunga-atas {
-      transform: translateY(calc(var(--p, 0) * -26px));
-    }
-    .layer-floral-bunga-bawah {
-      transform: translateY(calc(var(--p, 0) * 18px));
+    /* Animasi lembut untuk latar & bunga */
+    .layer-gunung img {
+      transform: scale(1.06);
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ================= ANIMASI BERGERAK BERTERUSAN ================= */
-    /* Bunga tepi */
-    .layer-item.is-visible .anim-sway-left {
-      transform-origin: left center;
-      animation: swayLeft 5.8s ease-in-out infinite alternate;
+    .layer-masjid img {
+      object-fit: cover;
+      object-position: bottom center;
+      transform: translateY(10px) scale(1.04);
+      transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.5s ease;
     }
-    .layer-item.is-visible .anim-sway-right {
-      transform-origin: right center;
+
+    .layer-arch img {
+      object-fit: fill;
+      transform: scale(1.03);
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
+    }
+
+    .sakura-atas {
+      transform-origin: top center;
+      animation: swayTop 6s ease-in-out infinite alternate;
+    }
+
+    .sakura-kiri {
+      transform-origin: top left;
+      animation: swayLeft 5.5s ease-in-out infinite alternate;
+    }
+
+    .sakura-kanan {
+      transform-origin: top right;
+      animation: swayRight 5.8s ease-in-out infinite alternate;
+    }
+
+    .bunga-kiri {
+      transform-origin: bottom left;
+      animation: swayLeft 6.5s ease-in-out infinite alternate;
+    }
+
+    .bunga-kanan {
+      transform-origin: bottom right;
       animation: swayRight 6.2s ease-in-out infinite alternate;
     }
 
-    /* Bunga atas / sakura */
-    .layer-item.is-visible .anim-sway-top {
-      transform-origin: top center;
-      animation: swayTop 5.4s ease-in-out infinite alternate;
-    }
-    .layer-item.is-visible .anim-sway-top-left {
-      transform-origin: top left;
-      animation: swayTopLeft 6s ease-in-out infinite alternate;
-    }
-    .layer-item.is-visible .anim-sway-top-right {
-      transform-origin: top right;
-      animation: swayTopRight 6.4s ease-in-out infinite alternate;
+    @keyframes swayTop {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(6px) scale(1.02); }
     }
 
-    /* Bunga bawah */
-    .layer-item.is-visible .anim-sway-bottom-a {
-      transform-origin: bottom center;
-      animation: swayBottomA 5.2s ease-in-out infinite alternate;
-    }
-    .layer-item.is-visible .anim-sway-bottom-b {
-      transform-origin: bottom left;
-      animation: swayBottomB 5.9s ease-in-out infinite alternate;
-    }
-    .layer-item.is-visible .anim-sway-bottom-c {
-      transform-origin: bottom right;
-      animation: swayBottomC 6.5s ease-in-out infinite alternate;
+    @keyframes swayLeft {
+      from { transform: rotate(0deg) translateX(0); }
+      to   { transform: rotate(1.2deg) translateX(3px); }
     }
 
-    /* Partikel: burung, kelopak, rama-rama */
-    .layer-item.is-visible .anim-birds {
-      animation: birdDrift 8s ease-in-out infinite alternate;
-    }
-    .layer-item.is-visible .anim-petals {
-      animation: petalFall 10s ease-in-out infinite;
-    }
-    .layer-item.is-visible .anim-butterflies {
-      animation: butterflyFlutter 5.6s ease-in-out infinite alternate;
+    @keyframes swayRight {
+      from { transform: rotate(0deg) translateX(0); }
+      to   { transform: rotate(-1.2deg) translateX(-3px); }
     }
 
-    /* ================= HERO CONTENT ================= */
-    .hero-content {
-      position: relative;
-      z-index: 7;
-      height: 100%;
+    /* Bila undangan dibuka: efek zoom sinematik seperti video */
+    .phone-stage.opened .layer-gunung img {
+      transform: scale(1);
+    }
+
+    .phone-stage.opened .layer-masjid img {
+      transform: translateY(0) scale(1);
+    }
+
+    .phone-stage.opened .layer-arch img {
+      transform: scale(1);
+    }
+
+    /* ================= COVER DEPAN ================= */
+    .cover-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 64px 24px 34px;
+      justify-content: center;
+      padding: 24px 20px;
       text-align: center;
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
     }
 
-    .title-stack {
+    .cover-screen.hide {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Kabus putih lembut di tengah supaya teks cover jelas dibaca */
+    .cover-glow {
+      position: absolute;
+      width: 300px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 251, 245, 0.72) 0%, rgba(255, 251, 245, 0.25) 55%, rgba(255, 251, 245, 0) 75%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .monogram {
+      width: 195px;
+      height: auto;
+      margin-top: -10px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 10px rgba(92, 58, 33, 0.15));
+      animation: fadeUp 1s ease both;
+    }
+
+    .guest-box {
+      color: var(--brown-dark);
+      margin-bottom: 22px;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .guest-label {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+
+    .guest-name {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .guest-tag {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 2px 14px;
+      border-top: 1px solid rgba(92, 58, 33, 0.35);
+      border-bottom: 1px solid rgba(92, 58, 33, 0.35);
+      background: rgba(255, 250, 243, 0.55);
+      border-radius: 2px;
+    }
+
+    .btn-open {
+      pointer-events: auto;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      background: linear-gradient(135deg, #875938 0%, #684023 100%);
+      color: #fffaf4;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(92, 58, 33, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      animation: fadeUp 1.4s ease both, pulseSoft 2.8s ease-in-out infinite 1.8s;
+    }
+
+    .btn-open:hover {
+      background: linear-gradient(135deg, #916240 0%, #5c371d 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(92, 58, 33, 0.45);
+    }
+
+    .btn-open:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* ================= SLIDE PERTAMA (HERO) ================= */
+    .slide-1 {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      margin-top: 18px;
-      transform: translateY(calc(var(--p, 0) * -22px));
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 1s ease 0.4s, visibility 1s 0.4s;
     }
 
-    .text-reveal {
-      opacity: 0;
-      transform: translateY(20px) scale(0.97);
-      transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
+    .phone-stage.opened .slide-1 {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
-    .text-reveal.is-visible {
+
+    .hero-content {
+      margin-top: -115px;
+      color: var(--brown-dark);
+      text-shadow: 0 2px 14px rgba(255, 252, 247, 0.95);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: all 0.9s ease 0.8s;
+    }
+
+    .hero-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 68px;
+      font-weight: 400;
+      line-height: 0.95;
+      color: #633d20;
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transition: all 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.1s;
+    }
+
+    .hero-amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      line-height: 1;
+      margin: 2px 0;
+      color: #7d5232;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.9s ease 1.35s;
+    }
+
+    .hero-name.groom {
+      transition-delay: 1.5s;
+    }
+
+    .phone-stage.opened .hero-subtitle,
+    .phone-stage.opened .hero-name,
+    .phone-stage.opened .hero-amp {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    .the-wedding-of-wrap { width: 210px; }
-    .the-wedding-of-wrap img { width: 100%; height: auto; object-fit: contain; display: block; }
-
-    .monogram-fa-wrap { width: 132px; }
-    .monogram-fa-wrap img { width: 100%; height: auto; object-fit: contain; display: block; }
-
-    .aimi-faiz-wrap { width: 270px; }
-    .aimi-faiz-wrap img { width: 100%; height: auto; object-fit: contain; display: block; }
-
-    /* Footer: Guest + Butang Interaktif + Swipe Up */
-    .hero-footer {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      z-index: 8;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
-    }
-    .hero-footer.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .guest-box {
-      color: var(--ink-brown);
-      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .guest-box strong {
-      display: block;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 22px;
-      font-weight: 600;
-    }
-
-    .btn-open {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 248px;
-      height: 52px;
-      padding: 0 28px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle at 30% 25%, #6a3d1f, var(--bg-brown) 65%, var(--bg-brown-dark));
-      color: var(--ink-light);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(53, 28, 13, 0.35), inset 0 1px 1px rgba(255, 232, 190, 0.35);
-      transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), filter 0.2s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn-open:hover { filter: brightness(1.06); }
-    .btn-open:active,
-    .btn-open.is-pushed {
-      transform: scale(0.94) translateY(2px);
-      box-shadow: 0 3px 10px rgba(53, 28, 13, 0.45);
-    }
-
-    .btn-open .btn-img {
+    /* Penunjuk Swipe Up di bahagian bawah Slide 1 */
+    .swipe-indicator {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      opacity: 0;
-    }
-    .btn-open.has-img {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-    }
-    .btn-open.has-img .btn-img { opacity: 1; }
-    .btn-open.has-img span { opacity: 0; }
-
-    .swipe-up {
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      color: var(--ink-brown);
-      font-size: 11px;
-      letter-spacing: 0.22em;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
       font-weight: 600;
-      animation: swipeBounce 1.8s ease-in-out infinite;
-      cursor: pointer;
-    }
-    .swipe-up img { width: 92px; height: auto; display: none; }
-    .swipe-up.has-img svg,
-    .swipe-up.has-img span { display: none; }
-    .swipe-up.has-img img { display: block; }
-
-    /* ================= SEKSYEN KANDUNGAN ================= */
-    .section {
-      position: relative;
-      padding: 64px 26px;
-      text-align: center;
+      letter-spacing: 2px;
+      opacity: 0;
+      transition: opacity 0.8s ease 2s;
+      animation: bounceUp 1.8s ease-in-out infinite;
     }
 
-    .section-quote {
-      background: linear-gradient(180deg, #5d3820 0%, #462815 100%);
-      color: var(--ink-light);
+    .phone-stage.opened .swipe-indicator {
+      opacity: 1;
     }
 
-    .quote-ornament {
-      width: 72px;
-      height: 54px;
-      margin: 0 auto 20px;
-      opacity: 0.9;
+    .swipe-indicator svg {
+      width: 22px;
+      height: 22px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
     }
 
-    .quote-text {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 19px;
-      line-height: 1.75;
-      font-style: italic;
+    /* ================= KELOPAK BUNGA JATUH ================= */
+    .petal {
+      position: absolute;
+      top: -20px;
+      background: radial-gradient(circle at 30% 30%, #ffd6de 0%, #d47b8c 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.78;
+      animation: fall linear infinite;
     }
 
-    .quote-ref {
-      margin-top: 14px;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      opacity: 0.85;
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.75; }
+      100% {
+        transform: translateY(105dvh) translateX(var(--drift, 40px)) rotate(360deg);
+        opacity: 0;
+      }
     }
 
-    .section-salam {
-      background: var(--bg-cream);
-      color: var(--ink-brown);
-      border-top: 6px solid var(--gold);
-    }
-
-    .bismillah {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 28px;
-      margin-bottom: 14px;
-    }
-
-    .salam-copy {
-      font-size: 14px;
-      line-height: 1.8;
-      color: #5b3a24;
-    }
-
-    /* ================= BUTANG MUZIK TERAPUNG ================= */
-    .music-disc {
-      position: fixed;
-      right: max(16px, calc(50vw - 198px));
-      bottom: 22px;
-      z-index: 40;
-      width: 46px;
-      height: 46px;
+    /* ================= BUTANG MUZIK (POJOK KANAN BAWAH) ================= */
+    .music-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 72px;
+      z-index: 30;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: radial-gradient(circle, #2a180e 0%, #2a180e 32%, #6d4325 34%, #351c0d 100%);
-      color: var(--ink-light);
-      display: grid;
-      place-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      background: rgba(30, 22, 18, 0.72);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-      animation: spinDisc 7s linear infinite;
-      animation-play-state: paused;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
-    .music-disc.is-playing { animation-play-state: running; }
 
-    /* ================= KEYFRAMES ================= */
-    @keyframes swayLeft {
-      from { transform: rotate(-1.2deg) translateY(0); }
-      to   { transform: rotate(1.6deg) translateY(-6px); }
+    .music-btn.playing .disc-icon {
+      animation: spin 4s linear infinite;
     }
-    @keyframes swayRight {
-      from { transform: rotate(1.2deg) translateY(0); }
-      to   { transform: rotate(-1.6deg) translateY(-6px); }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
     }
-    @keyframes swayTop {
-      from { transform: rotate(-1.4deg) translateY(0); }
-      to   { transform: rotate(1.4deg) translateY(5px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes swayTopLeft {
-      from { transform: rotate(-1.8deg) translateX(0); }
-      to   { transform: rotate(1.2deg) translateX(4px); }
+
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 8px 22px rgba(92, 58, 33, 0.38); }
+      50%      { box-shadow: 0 8px 28px rgba(122, 79, 48, 0.65); }
     }
-    @keyframes swayTopRight {
-      from { transform: rotate(1.8deg) translateX(0); }
-      to   { transform: rotate(-1.2deg) translateX(-4px); }
-    }
-    @keyframes swayBottomA {
-      from { transform: rotate(-1.2deg) translateY(0); }
-      to   { transform: rotate(1.2deg) translateY(-5px); }
-    }
-    @keyframes swayBottomB {
-      from { transform: rotate(-1.8deg) translateX(0); }
-      to   { transform: rotate(1.1deg) translateX(4px); }
-    }
-    @keyframes swayBottomC {
-      from { transform: rotate(1.8deg) translateX(0); }
-      to   { transform: rotate(-1.1deg) translateX(-4px); }
-    }
-    @keyframes birdDrift {
-      from { transform: translate(-8px, 4px) scale(1); }
-      to   { transform: translate(14px, -10px) scale(1.03); }
-    }
-    @keyframes petalFall {
-      0%   { transform: translate(0, -10px) rotate(0deg); }
-      35%  { transform: translate(12px, 12px) rotate(5deg); }
-      70%  { transform: translate(-8px, 24px) rotate(-4deg); }
-      100% { transform: translate(0, -10px) rotate(0deg); }
-    }
-    @keyframes butterflyFlutter {
-      0%   { transform: translate(0, 0) scale(1); }
-      50%  { transform: translate(-10px, -12px) scale(1.04); }
-      100% { transform: translate(6px, -4px) scale(0.98); }
-    }
-    @keyframes swipeBounce {
-      0%, 100% { transform: translateY(0); opacity: 0.75; }
-      50%      { transform: translateY(-7px); opacity: 1; }
-    }
-    @keyframes spinDisc {
-      to { transform: rotate(360deg); }
+
+    @keyframes bounceUp {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-8px); }
     }
   </style>
 </head>
-<body class="locked">
+<body>
+
   <main class="phone-stage" id="stage">
-    <section class="hero" id="hero">
-      <!-- 1. layer-scene -->
-      <div class="layer layer-scene">
-        <div class="layer-item from-zoom" data-step="0">
-          <img src="bg-01-gunung.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-down" data-step="1">
-          <img src="bg-02-masjid-air.png" alt="" onerror="this.remove()" />
-        </div>
+
+    <!-- 1. Latar Belakang Gunung -->
+    <div class="layer z-gunung layer-gunung">
+      <img src="bg-01-gunung.JPEG" alt="Gunung" />
+    </div>
+
+    <!-- 2. Latar Tengah Masjid & Air Terjun -->
+    <div class="layer z-masjid layer-masjid">
+      <img src="bg-02-masjid-air.PNG" alt="Masjid dan Air Terjun" />
+    </div>
+
+    <!-- 3. Gerbang / Arch -->
+    <div class="layer z-arch layer-arch">
+      <img src="arch-01-gerbang.PNG" alt="Gerbang" />
+    </div>
+
+    <!-- 4. Lapisan Sakura -->
+    <div class="layer z-sakura sakura-atas">
+      <img src="fl-01-sakura-atas.PNG" alt="Sakura Atas" />
+    </div>
+    <div class="layer z-sakura sakura-kiri">
+      <img src="fl-02-sakura-kiri.PNG" alt="Sakura Kiri" />
+    </div>
+    <div class="layer z-sakura sakura-kanan">
+      <img src="fl-03-sakura-kanan.PNG" alt="Sakura Kanan" />
+    </div>
+
+    <!-- 5. Bunga Sisi Kiri & Kanan -->
+    <div class="layer z-bunga bunga-kiri">
+      <img src="fl-04-sisi-kiri.PNG" alt="Bunga Kiri" />
+    </div>
+    <div class="layer z-bunga bunga-kanan">
+      <img src="fl-05-sisi-kanan.PNG" alt="Bunga Kanan" />
+    </div>
+
+    <!-- 6. Animasi Kelopak Bunga Jatuh -->
+    <div class="layer z-petals" id="petals-container"></div>
+
+    <!-- ================= COVER DEPAN ================= -->
+    <section class="cover-screen" id="cover">
+      <div class="cover-glow"></div>
+
+      <img src="monogram-fa.png" alt="Monogram FA" class="monogram" />
+
+      <div class="guest-box">
+        <div class="guest-label">Kepada Yth.</div>
+        <div class="guest-name" id="guestName">Simanten</div>
+        <div class="guest-tag">( Tes )</div>
       </div>
 
-      <!-- 2. layer-arch -->
-      <div class="layer layer-arch">
-        <div class="layer-item from-zoom" data-step="2">
-          <img src="arch-01-gerbang.png" alt="" onerror="this.remove()" />
-        </div>
-      </div>
+      <button type="button" class="btn-open" id="btnOpen">
+        Buka Undangan
+      </button>
+    </section>
 
-      <!-- 3. layer-floral-bunga-tepi -->
-      <div class="layer layer-floral-bunga-tepi">
-        <div class="layer-item from-left" data-step="3">
-          <img class="anim-sway-left" src="fl-04-sisi-kiri.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-right" data-step="4">
-          <img class="anim-sway-right" src="fl-05-sisi-kanan.png" alt="" onerror="this.remove()" />
-        </div>
-      </div>
-
-      <!-- 4. layer-floral-bunga-atas -->
-      <div class="layer layer-floral-bunga-atas">
-        <div class="layer-item from-up" data-step="5">
-          <img class="anim-sway-top" src="fl-01-sakura-atas.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-left" data-step="6">
-          <img class="anim-sway-top-left" src="fl-02-sakura-kiri.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-right" data-step="7">
-          <img class="anim-sway-top-right" src="fl-03-sakura-kanan.png" alt="" onerror="this.remove()" />
-        </div>
-      </div>
-
-      <!-- 5. layer-floral-bunga-bawah -->
-      <div class="layer layer-floral-bunga-bawah">
-        <div class="layer-item from-down" data-step="8">
-          <img class="anim-sway-bottom-a" src="fl-08-bawah-merah.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-down" data-step="9">
-          <img class="anim-sway-bottom-b" src="fl-06-bawah-ungu.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-down" data-step="10">
-          <img class="anim-sway-bottom-c" src="fl-07-bawah-putih.png" alt="" onerror="this.remove()" />
-        </div>
-      </div>
-
-      <!-- 6. layer-particles -->
-      <div class="layer layer-particles">
-        <div class="layer-item from-soft" data-step="11">
-          <img class="anim-birds" src="01_birds.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-soft" data-step="12">
-          <img class="anim-petals" src="02_petals.png" alt="" onerror="this.remove()" />
-        </div>
-        <div class="layer-item from-soft" data-step="13">
-          <img class="anim-butterflies" src="03_butterflies.png" alt="" onerror="this.remove()" />
-        </div>
-      </div>
-
-      <!-- 7. hero-content -->
+    <!-- ================= SLIDE PERTAMA ================= -->
+    <section class="slide-1" id="slide1">
       <div class="hero-content">
-        <div class="title-stack">
-          <div class="text-reveal the-wedding-of-wrap" data-step="14">
-            <img src="the-wedding-of.png" alt="The Wedding of" onerror="this.replaceWith(fallbackText('The Wedding of','intro'))" />
-          </div>
-
-          <div class="text-reveal monogram-fa-wrap" data-step="15">
-            <img src="monogram-fa.png" alt="FA" onerror="this.replaceWith(fallbackText('FA','monogram'))" />
-          </div>
-
-          <div class="text-reveal aimi-faiz-wrap" data-step="16">
-            <img src="aimi-faiz.png" alt="Aimi & Faiz" onerror="this.replaceWith(fallbackText('Aimi & Faiz','names'))" />
-          </div>
-        </div>
-
-        <div class="hero-footer" id="heroFooter">
-          <div class="guest-box">
-            Kepada Yth.
-            <strong>Simanten</strong>
-            <span>( Tes )</span>
-          </div>
-
-          <button type="button" class="btn-open" id="btnOpenUndangan" aria-label="Buka Undangan">
-            <img class="btn-img" src="08_btn_buka_undangan.png" alt="Buka Undangan" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" />
-            <span>BUKA UNDANGAN</span>
-          </button>
-
-          <div class="swipe-up" id="swipeUpBtn">
-            <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="3 11 10 4 17 11"></polyline>
-            </svg>
-            <img src="09_swipe_up.png" alt="Swipe Up" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" />
-            <span>SWIPE UP</span>
-          </div>
-        </div>
+        <p class="hero-subtitle">The Wedding of</p>
+        <h1 class="hero-name bride">Aimi</h1>
+        <div class="hero-amp">&amp;</div>
+        <h1 class="hero-name groom">Faiz</h1>
       </div>
-    </section>
 
-    <!-- SEKSYEN AYAT -->
-    <section class="section section-quote" id="invitationContent">
-      <div class="quote-ornament" aria-hidden="true">
-        <svg viewBox="0 0 80 60" fill="none" stroke="#e5c89b" stroke-width="1.4">
-          <path d="M40 52 C24 38, 18 22, 40 8 C62 22, 56 38, 40 52 Z" />
-          <path d="M12 42 Q26 42 40 52 Q54 42 68 42" />
+      <div class="swipe-indicator">
+        <svg viewBox="0 0 24 24">
+          <polyline points="18 15 12 9 6 15"></polyline>
+          <polyline points="18 20 12 14 6 20"></polyline>
         </svg>
+        <span>SWIPE UP</span>
       </div>
-      <p class="quote-text">
-        “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu berpas-pasangan dari jenismu sendiri, supaya kamu merasa tenang dan tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir.”
-      </p>
-      <p class="quote-ref">(QS. Ar-Rum: 21)</p>
     </section>
 
-    <!-- SEKSYEN SALAM -->
-    <section class="section section-salam">
-      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
-      <p class="salam-copy">
-        Assalamu’alaikum Warahmatullahi Wabarakatuh.<br />
-        Dengan memohon rahmat dan redha Allah SWT, kami memohon doa restu Encik/Puan/Cik/Saudara/i dalam rangka melangsungkan pernikahan putera-puteri kami:
-      </p>
-    </section>
+    <!-- Butang Muzik (Hiasan / Aktif jika tambah fail mp3) -->
+    <button type="button" class="music-btn" id="musicBtn" aria-label="Toggle Music">
+      <span class="disc-icon">♪</span>
+    </button>
+
   </main>
 
-  <button type="button" class="music-disc" id="musicToggle" aria-label="Main atau jeda muzik">♪</button>
-
-  <audio id="bgMusic" loop preload="none">
-    <source src="music.mp3" type="audio/mpeg" />
-  </audio>
-
   <script>
-    const hero = document.getElementById("hero");
-    const heroFooter = document.getElementById("heroFooter");
-    const btnOpen = document.getElementById("btnOpenUndangan");
-    const swipeUpBtn = document.getElementById("swipeUpBtn");
-    const targetSection = document.getElementById("invitationContent");
-    const musicToggle = document.getElementById("musicToggle");
-    const bgMusic = document.getElementById("bgMusic");
+    const stage = document.getElementById('stage');
+    const cover = document.getElementById('cover');
+    const btnOpen = document.getElementById('btnOpen');
+    const musicBtn = document.getElementById('musicBtn');
+    const petalsContainer = document.getElementById('petals-container');
 
-    // Urutan masa kemunculan (ms) - tempo perlahan & jelas satu per satu
-    const stepDelays = [
-      200,   // 0: bg-01-gunung
-      900,   // 1: bg-02-masjid-air
-      1600,  // 2: arch-01-gerbang
-      2250,  // 3: fl-04-sisi-kiri
-      2800,  // 4: fl-05-sisi-kanan
-      3350,  // 5: fl-01-sakura-atas
-      3900,  // 6: fl-02-sakura-kiri
-      4450,  // 7: fl-03-sakura-kanan
-      5000,  // 8: fl-08-bawah-merah
-      5550,  // 9: fl-06-bawah-ungu
-      6100,  // 10: fl-07-bawah-putih
-      6700,  // 11: 01_birds
-      7250,  // 12: 02_petals
-      7800,  // 13: 03_butterflies
-      8450,  // 14: the-wedding-of
-      9100,  // 15: monogram-fa
-      9750   // 16: aimi-faiz
-    ];
+    // Sokong nama tetamu melalui URL, contoh: ?to=Ahmad+Danial
+    const params = new URLSearchParams(window.location.search);
+    const guestParam = params.get('to');
+    if (guestParam) {
+      document.getElementById('guestName').textContent = guestParam;
+    }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll("[data-step]").forEach((el) => {
-        const step = Number(el.dataset.step);
-        const delay = stepDelays[step] ?? 200 + step * 550;
-        setTimeout(() => el.classList.add("is-visible"), delay);
-      });
-
-      // Butang BUKA UNDANGAN & Swipe Up muncul selepas aimi-faiz
-      setTimeout(() => heroFooter.classList.add("is-visible"), 10350);
+    // Fungsi buka undangan
+    btnOpen.addEventListener('click', () => {
+      cover.classList.add('hide');
+      stage.classList.add('opened');
+      musicBtn.classList.add('playing');
     });
 
-    function fallbackText(text, kind) {
-      const el = document.createElement("div");
-      el.textContent = text;
-      if (kind === "monogram") {
-        el.style.cssText = "font-family:'Cormorant Garamond',serif;font-size:64px;letter-spacing:0.08em;color:#4a2a16;";
-      } else if (kind === "intro") {
-        el.style.cssText = "font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:0.06em;color:#4a2a16;";
-      } else {
-        el.style.cssText = "font-family:'Great Vibes',cursive;font-size:52px;line-height:1.05;color:#4a2a16;";
-      }
-      return el;
-    }
+    // Toggle ikon muzik berputar
+    musicBtn.addEventListener('click', () => {
+      musicBtn.classList.toggle('playing');
+    });
 
-    // Parallax ikut scroll
-    function updateParallax() {
-      const rect = hero.getBoundingClientRect();
-      const progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1);
-      hero.style.setProperty("--p", progress.toFixed(4));
-    }
-    window.addEventListener("scroll", updateParallax, { passive: true });
-    updateParallax();
-
-    // Kawalan muzik
-    async function setMusic(play) {
-      if (play) {
-        musicToggle.classList.add("is-playing");
-        try { await bgMusic.play(); } catch (_) {}
-      } else {
-        musicToggle.classList.remove("is-playing");
-        bgMusic.pause();
+    // Jana kelopak bunga jatuh secara rawak
+    function createPetals(count = 14) {
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        const size = Math.random() * 8 + 6;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 0.7}px`;
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${Math.random() * 5 + 6}s`;
+        petal.style.animationDelay = `${Math.random() * 6}s`;
+        petal.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+        petalsContainer.appendChild(petal);
       }
     }
 
-    musicToggle.addEventListener("click", () => {
-      setMusic(!musicToggle.classList.contains("is-playing"));
-    });
-
-    // Interaksi push BUKA UNDANGAN
-    function openInvitation() {
-      btnOpen.classList.add("is-pushed");
-      document.body.classList.remove("locked");
-      setMusic(true);
-
-      setTimeout(() => {
-        btnOpen.classList.remove("is-pushed");
-        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 160);
-    }
-
-    btnOpen.addEventListener("click", openInvitation);
-    swipeUpBtn.addEventListener("click", openInvitation);
+    createPetals(16);
   </script>
 </body>
 </html>
