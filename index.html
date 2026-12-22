@@ -74,13 +74,13 @@
     .z-petals      { z-index: 10; overflow: hidden; }
 
     /* Gunung */
-    .bg-01-gunung {
+    .layer-gunung img {
       transform: scale(1.06);
       transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* 3. Latar Taman: kelihatan jelas di cover (0:20) & melembut bila dibuka */
-    .bg-03-taman img {
+    .layer-taman img {
       object-position: bottom center;
       opacity: 0;
       transform: translateY(14%) scale(1.03);
@@ -94,7 +94,7 @@
     }
 
     /* Masjid: blend lembut supaya taman & gunung tidak tertutup putih */
-    .bg-02-masjid-air img {
+    .layer-masjid img {
       object-position: bottom center;
       mix-blend-mode: multiply;
       opacity: 0.92;
@@ -103,75 +103,73 @@
     }
 
     /* Gerbang */
-    .arch-01-gerbang img {
+    .layer-arch img {
       object-fit: fill;
       transform: scale(1.02);
       transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Sakura */
-    .fl-01-sakura-atas {
+    .sakura-atas {
       transform-origin: top center;
       animation: swayTop 6s ease-in-out infinite alternate;
     }
 
-    .fl-02-sakura-kiri {
+    .sakura-kiri {
       transform-origin: top left;
       animation: swayLeft 5.5s ease-in-out infinite alternate;
     }
 
-    .fl-03-sakura-kanan {
+    .sakura-kanan {
       transform-origin: top right;
       animation: swayRight 5.8s ease-in-out infinite alternate;
     }
 
     /* 6. Bunga sisi kiri & kanan (gunakan wrapper untuk animasi supaya tidak terkeluar frame) */
-    .fl-04-sisi-kiri .anim-wrap {
+    .bunga-kiri .anim-wrap {
       width: 100%;
       height: 100%;
       transform-origin: bottom left;
       animation: swaySideLeft 6.5s ease-in-out infinite alternate;
     }
 
-    .fl-04-sisi-kanan .anim-wrap {
+    .bunga-kanan .anim-wrap {
       width: 100%;
       height: 100%;
       transform-origin: bottom right;
       animation: swaySideRight 6.2s ease-in-out infinite alternate;
     }
 
-   /* 7. Bunga bawah: selaraskan nama class dengan HTML */
-.fl-06-bawah-ungu .anim-wrap {
-  width: 100%;
-  height: 100%;
-  opacity: 100;
-  transform: translateY(12%);
-  animation: revealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
-}
+    /* 7. Bunga bawah: ungu_2 -> putih_2 -> merah_2 */
+    .bunga-ungu .anim-wrap {
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: translateY(12%);
+      animation: revealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
 
-.fl-07-bawah-putih .anim-wrap {
-  width: 100%;
-  height: 100%;
-  opacity: 100;
-  transform: translateY(10%);
-  animation: revealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
-}
+    .bunga-putih .anim-wrap {
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: translateY(10%);
+      animation: revealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+    }
 
-.fl-08-bawah-merah .anim-wrap {
-  width: 100%;
-  height: 100%;
-  opacity: 100;
-  transform: translateY(12%);
-  animation: revealUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
-}
+    .bunga-merah .anim-wrap {
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: translateY(12%);
+      animation: revealUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+    }
 
-.bunga-ungu img {
-  object-position: bottom center;
-.bunga-putih img {
-  object-position: bottom center;
-.bunga-merah img {
-  object-position: bottom center;
-}
+    .bunga-ungu img,
+    .bunga-putih img,
+    .bunga-merah img {
+      object-position: bottom center;
+    }
 
     @keyframes revealUp {
       0%   { opacity: 0; transform: translateY(12%); }
