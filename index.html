@@ -65,12 +65,12 @@
     .z-gunung      { z-index: 1; }
     .z-taman       { z-index: 2; }
     .z-masjid      { z-index: 3; }
-    .z-arch        { z-index: 4; }
     .z-sakura      { z-index: 5; }
-    .z-bunga-sisi  { z-index: 6; }
     .z-bunga-ungu  { z-index: 7; }
     .z-bunga-putih { z-index: 8; }
     .z-bunga-merah { z-index: 9; }
+    .z-bunga-sisi  { z-index: 6; }
+    .z-arch        { z-index: 4; }
     .z-petals      { z-index: 10; overflow: hidden; }
 
     /* Gunung */
@@ -101,15 +101,8 @@
       transform: translateY(8px) scale(1.03);
       transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
     }
-
-    /* Gerbang */
-    .arch-01-gerbang img {
-      object-fit: fill;
-      transform: scale(1.02);
-      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Sakura */
+    
+ /* Sakura */
     .fl-01-sakura-atas .anim-wrap {
       transform-origin: top center;
       animation: swayTop 6s ease-in-out infinite alternate;
@@ -165,6 +158,12 @@
       animation: revealUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
     }
 
+    /* Gerbang */
+    .arch-01-gerbang img {
+      object-fit: fill;
+      transform: scale(1.02);
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     @keyframes revealUp {
       0%   { opacity: 0; transform: translateY(12%); }
       100% { opacity: 1; transform: translateY(0); }
