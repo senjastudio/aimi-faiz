@@ -144,7 +144,7 @@
 .fl-06-bawah-ungu .anim-wrap {
   width: 100%;
   height: 100%;
-  opacity: 0;
+  opacity: 100;
   transform: translateY(12%);
   animation: revealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
 }
@@ -152,7 +152,7 @@
 .fl-07-bawah-putih .anim-wrap {
   width: 100%;
   height: 100%;
-  opacity: 0;
+  opacity: 100;
   transform: translateY(10%);
   animation: revealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
 }
@@ -160,13 +160,15 @@
 .fl-08-bawah-merah .anim-wrap {
   width: 100%;
   height: 100%;
-  opacity: 0;
+  opacity: 100;
   transform: translateY(12%);
   animation: revealUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
 }
 
-.bunga-ungu img,
-.bunga-putih img,
+.bunga-ungu img {
+  object-position: bottom center;
+.bunga-putih img {
+  object-position: bottom center;
 .bunga-merah img {
   object-position: bottom center;
 }
