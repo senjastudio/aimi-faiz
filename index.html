@@ -172,6 +172,21 @@
     .fl-08-bawah-merah_2 img {
       transform-origin: bottom right;
       animation: windBottomC 6.2s cubic-bezier(0.37, 0, 0.63, 1) 2.05s infinite;
+
+      /* Paksa bunga bawah duduk rapat di dasar skrin & tidak terpotong ke bawah */
+    .fl-06-bawah-ungu_2 img,
+    .fl-07-bawah-putih_2 img,
+    .fl-08-bawah-merah_2 img {
+      object-fit: contain;        /* atau cuba cover dengan scale kecil jika masih terpotong */
+      object-position: bottom center;
+      transform-origin: bottom center;
+    }
+
+    /* Jika pakai object-fit: cover dan bunga masih terlalu besar, kecilkan sedikit */
+    .fl-06-bawah-ungu_2 .anim-wrap,
+    .fl-07-bawah-putih_2 .anim-wrap,
+    .fl-08-bawah-merah_2 .anim-wrap {
+      transform-origin: bottom center;
     }
 
     /* Keyframes */
