@@ -287,21 +287,24 @@
       pointer-events: none;
     }
 
-    /* Monogram dikecilkan */
+   /* Monogram dikecilkan & rapat ke bawah */
     .monogram {
       width: 130px;
       height: auto;
-      margin-top: -6px;
-      margin-bottom: 14px;
+      margin-top: -10px;
+      margin-bottom: 2px; /* dirapatkan */
       filter: drop-shadow(0 4px 10px rgba(92, 58, 33, 0.15));
       animation: fadeUp 1s ease both;
     }
 
+    /* Naikkan sikit tepat di bawah monogram */
     .guest-box {
       color: var(--brown-dark);
-      margin-bottom: 22px;
+      margin-top: -14px; /* tarik ke atas */
+      margin-bottom: 26px;
       text-shadow: 0 1px 8px rgba(255, 255, 255, 0.92);
       animation: fadeUp 1.2s ease both;
+    }
     }
 
     .guest-label {
